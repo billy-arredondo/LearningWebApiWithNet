@@ -11,7 +11,7 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 
-// área de servicios
+// ï¿½rea de servicios
 
 builder.Services.AddDataProtection();
 
@@ -26,7 +26,7 @@ builder.Services.AddCors(opciones =>
     });
 });
 
-builder.Services.AddAutoMapper(typeof(Program));
+builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
 
 builder.Services.AddControllers().AddNewtonsoftJson();
 
@@ -67,7 +67,7 @@ builder.Services.AddAuthorization(opciones =>
 
 var app = builder.Build();
 
-// área de middlewares
+// ï¿½rea de middlewares
 
 app.Use(async (contexto, next) =>
 {
